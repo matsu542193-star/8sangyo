@@ -74,8 +74,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
-  word-break: auto-phrase;
+  line-break: strict;
 }
+/* 文節での改行は、見出しと短い説明文だけ（本文全体にかけると描画が重くなる） */
+.hero__lead, .sec-lead, .hero__box p, .final p { word-break: auto-phrase; }
 @media (min-width: 1024px) { body { font-size: 17px; padding-bottom: 0; } }
 ::selection { background: rgba(195, 58, 31, .22); }
 img, svg, video, iframe { display: block; max-width: 100%; }
@@ -116,27 +118,34 @@ table { border-collapse: collapse; width: 100%; }
 
 /* 写真待ちのグレー枠 */
 .ph {
+  --ph-bg: #E9E8E4; --ph-mark: #9c9a94;
   position: relative;
-  background: #E6E6E3;
-  border: 1px solid #D2D2CE;
+  background: var(--ph-bg);
   display: flex; align-items: flex-end;
   overflow: hidden;
 }
+/* 四隅のトンボ（印刷の目印）。写真が入ったら枠ごと差し替える */
 .ph::after {
   content: "";
-  position: absolute; inset: 0;
+  position: absolute; inset: 14px;
   background:
-    linear-gradient(to top right, transparent calc(50% - .5px), #d0d0cc calc(50% - .5px), #d0d0cc calc(50% + .5px), transparent calc(50% + .5px)),
-    linear-gradient(to top left, transparent calc(50% - .5px), #d0d0cc calc(50% - .5px), #d0d0cc calc(50% + .5px), transparent calc(50% + .5px));
-  opacity: .7;
+    linear-gradient(var(--ph-mark), var(--ph-mark)) left top / 18px 1px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) left top / 1px 18px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) right top / 18px 1px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) right top / 1px 18px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) left bottom / 18px 1px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) left bottom / 1px 18px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) right bottom / 18px 1px,
+    linear-gradient(var(--ph-mark), var(--ph-mark)) right bottom / 1px 18px;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 .ph__label {
   position: relative; z-index: 1;
-  margin: 14px; padding: 6px 10px;
-  background: rgba(255,255,255,.9);
-  font-size: 13px; line-height: 1.5; color: var(--ink-sub);
+  margin: 28px; padding: 0;
+  font-size: 13px; line-height: 1.6; color: var(--ink-sub);
 }
-.ph__label b { display: block; color: var(--ink); font-weight: 700; }
+.ph__label b { display: block; color: var(--ink); font-weight: 700; letter-spacing: .14em; font-size: 12px; margin-bottom: 2px; }
 
 /* ============ 2. Labels / headings ============ */
 .label {
@@ -254,19 +263,45 @@ table { border-collapse: collapse; width: 100%; }
   position: relative; isolation: isolate;
   min-height: 100vh; min-height: 100svh;
   background: var(--bg-dark); color: #fff;
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; justify-content: flex-start;
   overflow: hidden;
 }
 .hero__media { position: absolute; inset: 0; z-index: -2; transform-origin: 60% 40%; }
-.hero__media.ph { background: #2a2a28; border: 0; align-items: flex-start; justify-content: flex-end; }
-.hero__media.ph::after { opacity: .12; }
-.hero__media .ph__label { margin: 84px var(--gutter) 0 var(--gutter); font-size: 12px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.78); }
-.hero__media .ph__label b { color: #fff; }
+.hero__media.ph { --ph-bg: radial-gradient(120% 90% at 75% 20%, #2b2a27 0%, #141413 60%, #0c0c0c 100%); --ph-mark: rgba(255,255,255,.3); align-items: flex-start; justify-content: flex-end; }
+.hero__media.ph::after { display: none; }
+.hero__media .ph__label { margin: 92px var(--gutter) 0 var(--gutter); font-size: 12px; color: rgba(255,255,255,.6); text-align: right; }
+.hero__media .ph__label b { color: rgba(255,255,255,.85); }
+/* 大きな「8」を薄く敷く（装飾。読み上げ・コントラスト判定の対象外にするため疑似要素で） */
+.hero__ghost { position: absolute; z-index: -1; left: 52vw; top: 6vh; width: 50vw; height: 100vh; overflow: hidden; pointer-events: none; }
+@media (max-width: 767px) { .hero__ghost { display: none; } }
+.hero__ghost::before { content: "8"; font-family: var(--f-mincho); font-weight: 800; font-size: min(118vh, 62vw); line-height: .8; display: block; color: rgba(255,255,255,.035); }
+/* 右端の縦書き（PCのみ） */
+.hero__tate { display: none; }
+@media (min-width: 1024px) {
+  .hero__tate {
+    display: block; position: absolute; right: var(--gutter); top: 170px;
+    writing-mode: vertical-rl; font-family: var(--f-mincho); font-weight: 700;
+    font-size: 15px; letter-spacing: .42em; color: rgba(255,255,255,.72);
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,.3);
+  }
+}
+/* フィルムの粒子（暗い面のデジタル臭さを消す） */
+.hero::after, .on-dark::before, .site-footer::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .05;
+}
+.hero::after { z-index: 0; }
+.on-dark, .site-footer { position: relative; isolation: isolate; }
+.on-dark::before, .site-footer::before { z-index: -1; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(12,12,12,.35) 0%, rgba(12,12,12,0) 28%, rgba(12,12,12,.25) 55%, rgba(12,12,12,.88) 100%);
 }
-.hero__body { padding-top: 168px; padding-bottom: 36px; display: grid; gap: 32px; align-items: end; }
+.hero__body, .hero__band { position: relative; z-index: 1; }
+/* 上端を固定（フォント読み込みでの位置ずれ防止）しつつ、画面下寄りに置く */
+.hero__band { margin-top: auto; }
+.hero__body { padding-top: max(168px, calc(100svh - 720px)); padding-bottom: 36px; display: grid; gap: 32px; align-items: end; }
 @media (min-width: 1024px) { .hero__body { grid-template-columns: 1fr 260px; padding-bottom: 48px; } }
 .hero__eyebrow { font-size: 13px; letter-spacing: .12em; font-weight: 700; color: rgba(255,255,255,.86); display: flex; align-items: center; gap: 12px; }
 .hero__eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
@@ -352,15 +387,20 @@ table { border-collapse: collapse; width: 100%; }
 .pest td:last-child { min-width: 16em; }
 .pest tbody th small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-sub); white-space: normal; }
 .kodawari {
-  margin-top: 64px;
-  display: grid; gap: 28px;
-  border: 1px solid var(--ink);
-  padding: 28px;
+  margin-top: 96px; padding-top: 40px;
+  border-top: 1px solid var(--ink);
+  display: grid; gap: 24px;
 }
-@media (min-width: 900px) { .kodawari { grid-template-columns: 1.1fr 1fr; gap: 48px; padding: 40px; align-items: center; } }
-.kodawari h3 { font-family: var(--f-mincho); font-weight: 800; font-size: clamp(24px, 3vw, 34px); line-height: 1.5; margin-top: 14px; }
-.kodawari p { margin-top: 16px; color: var(--ink-sub); }
+.kodawari h3 { font-family: var(--f-mincho); font-weight: 800; font-size: clamp(26px, 6.4vw, 34px); line-height: 1.5; letter-spacing: .06em; }
+.kodawari__text p { margin-top: 16px; color: var(--ink-sub); }
+.kodawari__text .label { margin-top: 0; }
 .kodawari .ph { aspect-ratio: 4 / 3; }
+@media (min-width: 900px) {
+  .kodawari { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; padding-top: 56px; }
+  .kodawari h3 { writing-mode: vertical-rl; font-size: clamp(30px, 3vw, 40px); line-height: 1.7; letter-spacing: .12em; height: 15.6em; word-break: keep-all; }
+  .kodawari__text { padding-top: 8px; }
+  .kodawari .ph { aspect-ratio: 4 / 5; }
+}
 
 /* ============ 10. After-care flow ============ */
 .flow { display: grid; gap: 0; counter-reset: flow; border-top: 1px solid var(--ink); }
@@ -469,9 +509,8 @@ table { border-collapse: collapse; width: 100%; }
 .media-list h3 { font-size: 19px; }
 .media-list p { margin-top: 6px; color: rgba(255,255,255,.74); font-size: 15px; }
 .video-frame { aspect-ratio: 16 / 9; }
-.video-frame.ph { background: #1d1d1c; border-color: #333; }
-.video-frame.ph::after { opacity: .1; }
-.video-frame .ph__label { background: rgba(0,0,0,.6); color: rgba(255,255,255,.8); }
+.video-frame.ph { --ph-bg: #171716; --ph-mark: rgba(255,255,255,.35); }
+.video-frame .ph__label { color: rgba(255,255,255,.7); }
 .video-frame .ph__label b { color: #fff; }
 .video-cap { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.66); }
 
@@ -500,11 +539,15 @@ table { border-collapse: collapse; width: 100%; }
 .final h2 .mincho { display: block; }
 .final p { margin-top: 24px; max-width: 36em; color: rgba(255,255,255,.78); }
 .final .btn-row { margin-top: 40px; }
-.final__tel { margin-top: 28px; font-size: 15px; color: rgba(255,255,255,.74); }
-.final__tel a { font-family: var(--f-mincho); font-weight: 800; font-size: clamp(28px, 4vw, 40px); color: #fff; text-decoration: none; letter-spacing: .04em; display: block; }
+.final .final__tel { max-width: none; }
+.final__tel { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.22); font-size: 15px; color: rgba(255,255,255,.74); }
+.final__tel a { font-family: var(--f-mincho); font-weight: 800; font-size: clamp(34px, 8.6vw, 120px); line-height: 1.05; color: #fff; text-decoration: none; letter-spacing: 0; display: block; white-space: nowrap; margin: 8px 0 12px; }
+.final__tel a:hover { color: var(--shu-on-dark); }
 
 /* ============ 22. Footer ============ */
-.site-footer { background: var(--bg-dark); color: rgba(255,255,255,.78); border-top: 1px solid rgba(255,255,255,.14); padding: 48px 0 40px; font-size: 14px; }
+.site-footer { background: var(--bg-dark); color: rgba(255,255,255,.78); border-top: 1px solid rgba(255,255,255,.14); padding: 48px 0 40px; font-size: 14px; overflow: hidden; }
+.footer__word { display: block; margin: 0 0 32px; line-height: .78; pointer-events: none; }
+.footer__word::before { content: "8産業"; font-family: var(--f-mincho); font-weight: 800; font-size: clamp(96px, 25vw, 360px); letter-spacing: -.02em; color: rgba(255,255,255,.07); white-space: nowrap; }
 .site-footer .logo { color: #fff; }
 .footer__grid { display: grid; gap: 28px; }
 @media (min-width: 900px) { .footer__grid { grid-template-columns: 1fr auto; align-items: end; } }
@@ -789,8 +832,11 @@ table { border-collapse: collapse; width: 100%; }
        <picture><source type="image/webp" srcset="hero-1280.webp 1280w, hero-2400.webp 2400w"><img class="hero__media" src="hero-2400.jpg" alt="（写真の内容）" width="2400" height="1600" fetchpriority="high" decoding="async" style="object-fit:cover;width:100%;height:100%"></picture>
        に差し替え（ヒーローだけは遅延読み込みしない） -->
   <div class="hero__media ph" role="img" aria-label="写真の配置場所：作業中の代表の写真">
-    <span class="ph__label"><b>写真：ヒーロー（全面）</b>屋根裏・軒下で作業する代表の横長写真／2400×1600以上</span>
+    <span class="ph__label"><b>PHOTO — ヒーロー（全面）</b>屋根裏・軒下で作業する代表の横長写真／2400×1600以上</span>
   </div>
+
+  <span class="hero__ghost" aria-hidden="true"></span>
+  <p class="hero__tate" aria-hidden="true">埼玉県・東京都西多摩　害獣駆除の専門店</p>
 
   <div class="wrap hero__body">
     <div>
@@ -909,13 +955,13 @@ table { border-collapse: collapse; width: 100%; }
     <span class="scroll-hint" aria-hidden="true">表は横にスクロールできます →</span>
 
     <div class="kodawari" data-reveal>
-      <div>
+      <h3>オオスズメバチは生け捕り。<br>蜂酒として命をつなぎます。</h3>
+      <div class="kodawari__text">
         <p class="label">8産業のこだわり</p>
-        <h3>オオスズメバチは生け捕り。<br>蜂酒として命をつなぎます。</h3>
         <p>駆除したオオスズメバチは、できるだけ生きたまま捕まえ、蜂酒（焼酎漬け）にしています。奪う命を、ただ捨てるだけにしない。蜂の巣駆除から始まった8産業の、ひとつのけじめです。</p>
       </div>
       <div class="ph" role="img" aria-label="写真の配置場所：オオスズメバチの蜂酒">
-        <span class="ph__label"><b>写真：蜂酒</b>オオスズメバチの焼酎漬け（瓶）／4:3</span>
+        <span class="ph__label"><b>PHOTO — 蜂酒</b>オオスズメバチの焼酎漬け（瓶）／縦4:5</span>
       </div>
     </div>
   </div>
@@ -995,7 +1041,7 @@ table { border-collapse: collapse; width: 100%; }
         </dl>
       </div>
       <div class="ph" role="img" aria-label="写真の配置場所：空き家の見回り・草刈りの様子" data-reveal>
-        <span class="ph__label"><b>写真：法人・物件管理</b>空き家の見回りや草刈りの様子／3:2</span>
+        <span class="ph__label"><b>PHOTO — 法人・物件管理</b>空き家の見回りや草刈りの様子／3:2</span>
       </div>
     </div>
   </div>
@@ -1138,7 +1184,7 @@ table { border-collapse: collapse; width: 100%; }
 <section class="section" id="greeting" aria-labelledby="greet-title">
   <div class="wrap greet">
     <div class="ph" role="img" aria-label="写真の配置場所：代表 松木 裕和の写真" data-reveal>
-      <span class="ph__label"><b>写真：代表</b>松木 裕和（作業着・現場で）／縦4:5</span>
+      <span class="ph__label"><b>PHOTO — 代表</b>松木 裕和（作業着・現場で）／縦4:5</span>
     </div>
     <div data-reveal>
       <p class="label">Message</p>
@@ -1174,7 +1220,7 @@ table { border-collapse: collapse; width: 100%; }
       <div data-reveal>
         <!-- YouTubeは軽量化のため、クリックで読み込む形（サムネイル＋再生ボタン）にする -->
         <div class="video-frame ph" role="img" aria-label="動画の配置場所：飯能日高ケーブルテレビの取材動画">
-          <span class="ph__label"><b>動画：取材動画（YouTube）</b>飯能日高ケーブルテレビ取材／16:9 <span class="tbd">[YouTube URL]</span></span>
+          <span class="ph__label"><b>MOVIE — 取材動画（YouTube）</b>飯能日高ケーブルテレビ取材／16:9 <span class="tbd">[YouTube URL]</span></span>
         </div>
         <p class="video-cap">飯能日高ケーブルテレビで取材を受けました。</p>
       </div>
@@ -1194,7 +1240,7 @@ table { border-collapse: collapse; width: 100%; }
     </div>
     <div class="area-grid">
       <div class="ph" role="img" aria-label="図の配置場所：5拠点と対応エリアの地図" data-reveal>
-        <span class="ph__label"><b>図：対応エリア地図</b>5拠点と対応エリアを示した簡易地図／1:1</span>
+        <span class="ph__label"><b>MAP — 対応エリア地図</b>5拠点と対応エリアを示した簡易地図／1:1</span>
       </div>
       <div data-reveal>
         <ul class="branch">
@@ -1280,6 +1326,7 @@ table { border-collapse: collapse; width: 100%; }
 <!-- ======================= FOOTER ======================= -->
 <footer class="site-footer">
   <div class="wrap">
+    <span class="footer__word" aria-hidden="true"></span>
     <div class="footer__grid">
       <div>
         <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true">8</span><span class="logo__text"><b>8産業</b><span>蜂の巣駆除産業</span></span></a>
