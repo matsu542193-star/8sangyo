@@ -458,6 +458,9 @@ img.hero__media { display: block; width: 100%; height: 100%; object-fit: cover; 
 .price-grid { display: grid; gap: 56px; }
 @media (min-width: 1024px) { .price-grid { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
 .price td.amount { white-space: nowrap; }
+.price tbody th small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-sub); white-space: normal; margin-top: 2px; }
+.price td.amount .tbd { display: block; width: fit-content; margin-top: 6px; }
+.price td:last-child { min-width: 14em; }
 .factors { border-top: 1px solid var(--ink); }
 .factors li { display: grid; grid-template-columns: 2.4em 1fr; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .factors li span { font-family: var(--f-mincho); font-weight: 800; color: var(--shu); }
@@ -541,7 +544,12 @@ img.hero__media { display: block; width: 100%; height: 100%; object-fit: cover; 
 .branch li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: center; }
 .branch h3 { font-size: 18px; }
 .branch p { grid-column: 1 / 2; color: var(--ink-sub); font-size: 15px; }
-.branch .map { grid-column: 2; grid-row: 1 / span 2; font-size: 14px; }
+.branch .map { grid-column: 2; grid-row: 1 / span 3; font-size: 14px; }
+.branch .addr { font-size: 14px; }
+@media (max-width: 767px) {
+  .branch li { grid-template-columns: 1fr; }
+  .branch .map { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 4px; }
+}
 .towns { margin-top: 24px; font-size: 15px; color: var(--ink-sub); }
 
 /* ============ 20. Voices ============ */
@@ -745,8 +753,20 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       "knowsAbout": ["ネズミ駆除", "アライグマ駆除", "ハクビシン駆除", "コウモリ駆除", "鳩対策", "蜂の巣駆除", "スズメバチ駆除"],
       "sameAs": [
         "https://www.instagram.com/8sangyou/",
-        "https://www.tiktok.com/@8sangyou"
-      ]
+        "https://www.tiktok.com/@8sangyou",
+        "https://www.youtube.com/@8sangyo",
+        "https://8sangyo.com/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "357-0045",
+        "addressRegion": "埼玉県",
+        "addressLocality": "飯能市",
+        "streetAddress": "笠縫417-20",
+        "addressCountry": "JP"
+      },
+      "hasMap": "https://maps.app.goo.gl/ZwidxYAwoXA5SyF18",
+      "priceRange": "8,800円〜"
     },
     {
       "@type": "WebSite",
@@ -763,7 +783,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       "name": "埼玉・飯能の害獣駆除｜ネズミ・アライグマ・ハクビシン・蜂の巣｜蜂の巣駆除産業（8産業）",
       "isPartOf": { "@id": "https://gaichu8san.peewee.jp/wordpress/#website" },
       "about": { "@id": "https://gaichu8san.peewee.jp/wordpress/#business" },
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-04",
       "inLanguage": "ja",
       "breadcrumb": { "@id": "https://gaichu8san.peewee.jp/wordpress/#breadcrumb" }
     },
@@ -837,7 +857,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       "name": "どんな種類の蜂の巣でも駆除できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "スズメバチ・アシナガバチ・ミツバチなど、種類を問わず対応しています。巣の場所がわかる写真があれば、LINEで送ってください。"
+        "text": "スズメバチ・アシナガバチ・ミツバチなど、種類を問わず対応しています。巣の場所がわかる写真があれば、LINEで送ってください。蜂の巣駆除の料金や対応エリアは、蜂の巣駆除の専門ページにまとめています。"
       }
     },
     {
@@ -893,7 +913,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       "name": "対応エリアはどこですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "埼玉県・東京都西多摩エリアです。飯能本部、入間支部、所沢支部、青梅支部、坂戸熊谷広域支部の5拠点から伺います。"
+        "text": "埼玉県・東京都西多摩エリアです。飯能本部と、入間支部・原市場・青梅支部・所沢支部・坂戸・熊谷広域支部・西東京支部の5支部から伺います。"
       }
     }
   ]
@@ -984,7 +1004,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
     <ul class="wrap">
       <li><strong>1,000件以上</strong>施工実績</li>
       <li><strong>200件以上</strong>Googleクチコミ</li>
-      <li><strong>5支部</strong>埼玉・西多摩</li>
+      <li><strong>本部＋5支部</strong>埼玉・西多摩</li>
       <li><strong>テレビ取材</strong>飯能日高ケーブルテレビ</li>
     </ul>
   </div>
@@ -1003,7 +1023,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
           <tbody>
             <tr><th scope="row">対応する害獣</th><td>ネズミ、アライグマ、ハクビシン、コウモリ、鳩、蜂の巣（スズメバチ・アシナガバチ・ミツバチほか）</td></tr>
             <tr><th scope="row">対応エリア</th><td>埼玉県・東京都西多摩エリア（飯能・日高・入間・狭山・所沢・青梅・坂戸・熊谷ほか）</td></tr>
-            <tr><th scope="row">料金</th><td>現地で被害の範囲を確かめてからお見積り。目安は <span class="tbd">[料金の目安]</span>（<a href="#price">料金表</a>）</td></tr>
+            <tr><th scope="row">料金</th><td>現地で被害の範囲を確かめてからお見積り。目安は基本料金15,000円〜、蜂の巣駆除は8,800円〜（税込）（<a href="#price">料金表</a>）</td></tr>
             <tr><th scope="row">期間の目安</th><td>調査から対策まで数日〜30日程度（被害の状況によります）</td></tr>
             <tr><th scope="row">そのほかの対応</th><td>フン清掃・消毒、片付け・遺品整理、ハウスクリーニング、外壁洗浄・塗装、リフォーム、空き家・物件の定期管理</td></tr>
             <tr><th scope="row">相談方法</th><td>電話 <a href="tel:07026706907" class="num">070-2670-6907</a>／<a href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">公式LINE</a>（写真・動画を送れます）</td></tr>
@@ -1044,7 +1064,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
     </div>
 
     <ul class="reason__points" data-reveal-group>
-      <li><h3><span>i.</span>地元に5つの拠点</h3><p>飯能本部を中心に、入間・所沢・青梅・坂戸熊谷広域に支部があります。土地の地形や、この辺りに多い害獣の傾向をふまえて対策します。</p></li>
+      <li><h3><span>i.</span>地元に6つの拠点</h3><p>飯能本部を中心に、入間・原市場・青梅・所沢・坂戸・熊谷広域・西東京に支部があります。土地の地形や、この辺りに多い害獣の傾向をふまえて対策します。</p></li>
       <li><h3><span>ii.</span>駆除のあとまで一括</h3><p>侵入口の封鎖、フンの清掃・消毒、傷んだ物の運び出し、ハウスクリーニングまで、まとめてお任せいただけます。</p></li>
       <li><h3><span>iii.</span>写真1枚から相談できる</h3><p>「何の音かわからない」段階で大丈夫です。LINEで写真や動画を送っていただければ、おおよその見立てをお伝えします。</p></li>
     </ul>
@@ -1070,7 +1090,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
           <tr><th scope="row">アライグマ<br>ハクビシン</th><td>天井裏をドスドス歩く重い足音。天井のシミ、強いにおい、同じ場所に固まったフン。</td><td>追い出しと侵入口の封鎖、フン尿の清掃・消毒、傷んだ断熱材などの運び出し</td></tr>
           <tr><th scope="row">コウモリ</th><td>夕方、軒下や戸袋のすき間から出入りする。ベランダや壁ぎわに、小さく崩れやすいフン。</td><td>追い出しと侵入防止（法律上、許可なく捕獲できないため）、フン清掃</td></tr>
           <tr><th scope="row">鳩</th><td>ベランダや室外機まわりにフンがたまる。小枝が集められ、巣が作られている。</td><td>巣の撤去、フン清掃・消毒、寄せつけないための対策</td></tr>
-          <tr><th scope="row">蜂の巣<small>スズメバチ・アシナガバチ・ミツバチほか</small></th><td>軒下・植え込み・屋根裏などに巣がある。同じ場所を蜂が何度も行き来している。</td><td>巣の駆除・撤去</td></tr>
+          <tr><th scope="row">蜂の巣<small>スズメバチ・アシナガバチ・ミツバチほか</small></th><td>軒下・植え込み・屋根裏などに巣がある。同じ場所を蜂が何度も行き来している。</td><td>巣の駆除・撤去（<a href="https://8sangyo.com/" target="_blank" rel="noopener">蜂の巣駆除の専門ページ</a>）</td></tr>
         </tbody>
       </table>
     </div>
@@ -1183,22 +1203,19 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       <div data-reveal>
         <div class="table-scroll" tabindex="0" role="region" aria-label="料金の目安（表）">
           <table class="tbl price">
-            <thead><tr><th scope="col">内容</th><th scope="col">料金の目安（税込）</th><th scope="col">備考</th></tr></thead>
+            <thead><tr><th scope="col">内容</th><th scope="col">料金の目安</th><th scope="col">備考</th></tr></thead>
             <tbody>
-              <tr><th scope="row">ネズミ駆除</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">アライグマ・ハクビシン</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">コウモリ</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">鳩</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">蜂の巣駆除</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">侵入口の封鎖（1か所）</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">フン清掃・消毒</th><td class="amount"><span class="tbd">[料金]</span></td><td><span class="tbd">[備考]</span></td></tr>
-              <tr><th scope="row">現地調査</th><td class="amount"><span class="tbd">[料金]</span></td><td>時間を要する場合は一部有料</td></tr>
+              <tr><th scope="row">害獣駆除<small>ネズミ・アライグマ・ハクビシン・コウモリ・鳩</small></th><td class="amount">基本料金 15,000円〜 <span class="tbd">[税込／税別]</span></td><td>侵入口の数・被害の範囲で変わります。現地で確かめてお見積りします</td></tr>
+              <tr><th scope="row">蜂の巣駆除<small>スズメバチ・アシナガバチ・ミツバチほか</small></th><td class="amount">8,800円〜（税込）</td><td>蜂の種類・巣の大きさ・場所で変わります。<a href="https://8sangyo.com/price/" target="_blank" rel="noopener">蜂の巣駆除の料金を詳しく見る</a></td></tr>
+              <tr><th scope="row">侵入口の封鎖・フン清掃・消毒</th><td class="amount">現地でお見積り</td><td>必要な作業だけをご提案します</td></tr>
+              <tr><th scope="row">お見積り</th><td class="amount">無料</td><td>調査に時間を要する場合は、現地調査が一部有料になります</td></tr>
             </tbody>
           </table>
         </div>
         <span class="scroll-hint" aria-hidden="true">表は横にスクロールできます →</span>
         <ul class="notes">
           <li>現地調査は、時間を要する場合は一部有料となります。費用がかかる場合は、事前にお伝えします。</li>
+          <li>お見積りの金額にご納得いただいてから作業します。お見積り後の追加請求はありません。</li>
           <li>お支払い方法：<span class="tbd">[支払い方法]</span></li>
         </ul>
       </div>
@@ -1226,8 +1243,9 @@ h1, h2, h3 { font-family: var(--f-mincho); }
         <h3>再発保証</h3>
         <p>侵入口の封鎖まで行い、再発のリスクを下げます。万一の再発時の対応は、下記の条件で保証します。</p>
         <ul>
-          <li>保証期間：<span class="tbd">[保証期間]</span></li>
-          <li>保証の条件：<span class="tbd">[保証の条件]</span></li>
+          <li>蜂の巣：同じ場所に再発した場合は、無料で再対応します。</li>
+          <li>害獣（侵入口の封鎖）の保証期間：<span class="tbd">[保証期間]</span></li>
+          <li>害獣の保証の条件：<span class="tbd">[保証の条件]</span></li>
         </ul>
       </div>
       <div>
@@ -1277,7 +1295,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
           <details class="faq-item"><summary>子どもやペットがいても大丈夫ですか？</summary><div class="faq-a"><p>状況に合わせて薬剤や方法を調整し、お子さまやペットに配慮して作業します。気になることは事前にお伝えください。</p></div></details>
           <details class="faq-item"><summary>駆除したあと、また戻ってきませんか？</summary><div class="faq-a"><p>侵入口の封鎖まで行うことで、再発のリスクを下げます。再発保証の期間と条件は「再発保証」の欄をご覧ください。</p></div></details>
           <details class="faq-item"><summary>コウモリや鳩を自分で捕まえてもいいですか？</summary><div class="faq-a"><p>コウモリや鳩は鳥獣保護管理法の対象で、許可なく捕まえたり傷つけたりすることはできません。追い出しと侵入防止で対応しますので、ご相談ください。</p></div></details>
-          <details class="faq-item"><summary>どんな種類の蜂の巣でも駆除できますか？</summary><div class="faq-a"><p>スズメバチ・アシナガバチ・ミツバチなど、種類を問わず対応しています。巣の場所がわかる写真があれば、LINEで送ってください。</p></div></details>
+          <details class="faq-item"><summary>どんな種類の蜂の巣でも駆除できますか？</summary><div class="faq-a"><p>スズメバチ・アシナガバチ・ミツバチなど、種類を問わず対応しています。巣の場所がわかる写真があれば、LINEで送ってください。蜂の巣駆除の料金や対応エリアは、<a href="https://8sangyo.com/" target="_blank" rel="noopener">蜂の巣駆除の専門ページ</a>にまとめています。</p></div></details>
         </div>
       </div>
       <div class="faq-group">
@@ -1295,7 +1313,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
           <details class="faq-item"><summary>駆除と一緒に、フンの掃除や部屋の片付けも頼めますか？</summary><div class="faq-a"><p>はい。駆除・封鎖から、フン清掃・消毒、傷んだ物の運び出し、ハウスクリーニングまでまとめてお受けします。</p></div></details>
           <details class="faq-item"><summary>遺品整理や不用品回収だけでも頼めますか？</summary><div class="faq-a"><p>はい。遺品整理、残置物撤去、不用品回収、運搬・引っ越し、ハウスクリーニングは、駆除とは別に単独でもご依頼いただけます。</p></div></details>
           <details class="faq-item"><summary>アパートや空き家の定期管理をお願いできますか？</summary><div class="faq-a"><p>はい。空き家管理、害獣・害虫の定期点検、草刈り・竹伐採、外壁洗浄・修繕を、月額・年間プランでお受けしています。</p></div></details>
-          <details class="faq-item"><summary>対応エリアはどこですか？</summary><div class="faq-a"><p>埼玉県・東京都西多摩エリアです。飯能本部、入間支部、所沢支部、青梅支部、坂戸熊谷広域支部の5拠点から伺います。</p></div></details>
+          <details class="faq-item"><summary>対応エリアはどこですか？</summary><div class="faq-a"><p>埼玉県・東京都西多摩エリアです。飯能本部と、入間支部・原市場・青梅支部・所沢支部・坂戸・熊谷広域支部・西東京支部の5支部から伺います。</p></div></details>
         </div>
       </div>
     </div>
@@ -1357,20 +1375,21 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       <p class="label">Area</p>
       <div>
         <h2 class="sec-title" id="area-title">対応エリアと拠点</h2>
-        <p class="sec-lead">埼玉県・東京都西多摩エリアに、5つの拠点から伺います。</p>
+        <p class="sec-lead">埼玉県・東京都西多摩エリアに、飯能本部と5つの支部から伺います。</p>
       </div>
     </div>
     <div class="area-grid">
-      <div class="ph" role="img" aria-label="図の配置場所：5拠点と対応エリアの地図" data-reveal>
-        <span class="ph__label"><b>MAP — 対応エリア地図</b>5拠点と対応エリアを示した簡易地図／1:1</span>
+      <div class="ph" role="img" aria-label="図の配置場所：6拠点と対応エリアの地図" data-reveal>
+        <span class="ph__label"><b>MAP — 対応エリア地図</b>6拠点と対応エリアを示した簡易地図／1:1</span>
       </div>
       <div data-reveal>
         <ul class="branch">
-          <li><h3>飯能本部</h3><p>飯能市・日高市</p><span class="map"><span class="tbd">[GoogleマップURL]</span></span></li>
-          <li><h3>入間支部</h3><p>入間市・狭山市</p><span class="map"><span class="tbd">[GoogleマップURL]</span></span></li>
-          <li><h3>所沢支部</h3><p>所沢市周辺</p><span class="map"><span class="tbd">[GoogleマップURL]</span></span></li>
-          <li><h3>青梅支部</h3><p>青梅市・東京都西多摩</p><span class="map"><span class="tbd">[GoogleマップURL]</span></span></li>
-          <li><h3>坂戸熊谷広域支部</h3><p>坂戸市・熊谷市周辺</p><span class="map"><span class="tbd">[GoogleマップURL]</span></span></li>
+          <li><h3>飯能本部</h3><p>飯能市・日高市</p><p class="addr">〒357-0045 埼玉県飯能市笠縫417-20</p><a class="map" href="https://maps.app.goo.gl/ZwidxYAwoXA5SyF18" target="_blank" rel="noopener">Googleマップ・クチコミ</a></li>
+          <li><h3>入間支部</h3><p>入間市・狭山市</p><p class="addr">〒358-0024 埼玉県入間市久保稲荷2-13-1</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=埼玉県入間市久保稲荷2-13-1" target="_blank" rel="noopener">Googleマップで見る</a></li>
+          <li><h3>原市場・青梅支部</h3><p>飯能市原市場・青梅市・東京都西多摩</p><p class="addr">〒357-0122 埼玉県飯能市中藤中郷382-4</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=埼玉県飯能市中藤中郷382-4" target="_blank" rel="noopener">Googleマップで見る</a></li>
+          <li><h3>所沢支部</h3><p>所沢市周辺</p><p class="addr">〒359-1143 埼玉県所沢市宮本町1-16-20 メゾンドルミエール</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=埼玉県所沢市宮本町1-16-20+メゾンドルミエール" target="_blank" rel="noopener">Googleマップで見る</a></li>
+          <li><h3>坂戸・熊谷広域支部</h3><p>坂戸市・鶴ヶ島市・熊谷市周辺</p><p class="addr">〒350-2207 埼玉県鶴ヶ島市若葉2-3-11</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=埼玉県鶴ヶ島市若葉2-3-11" target="_blank" rel="noopener">Googleマップで見る</a></li>
+          <li><h3>西東京支部</h3><p>東大和市・武蔵村山市・東村山市周辺</p><p class="addr">〒207-0033 東京都東大和市芋窪5-1162-7</p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=東京都東大和市芋窪5-1162-7" target="_blank" rel="noopener">Googleマップで見る</a></li>
         </ul>
         <p class="towns">上記以外の地域も、まずはご相談ください。</p>
       </div>
@@ -1385,7 +1404,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       <p class="label">Voice</p>
       <div>
         <h2 class="sec-title" id="voice-title">お客様の声</h2>
-        <p class="sec-lead">Googleマップには、5支部あわせて200件以上のクチコミをいただいています。</p>
+        <p class="sec-lead">飯能本部のGoogleマップには、200件以上のクチコミをいただいています。</p>
       </div>
     </div>
     <ul class="voices" data-reveal-group>
@@ -1394,7 +1413,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       <li><p><span class="tbd">[掲載許可を得たGoogleクチコミ 3]</span></p><p>— <span class="tbd">[支部名・投稿時期]</span></p></li>
     </ul>
     <div class="voices-cta">
-      <a class="btn btn--ghost" href="https://maps.app.goo.gl/ZwidxYAwoXA5SyF18" target="_blank" rel="noopener">Googleクチコミを見る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-ext"/></svg></span></a>
+      <a class="btn btn--ghost" href="https://maps.app.goo.gl/ZwidxYAwoXA5SyF18" target="_blank" rel="noopener">飯能本部のGoogleクチコミを見る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-ext"/></svg></span></a>
       <p>※クチコミは、ご本人の許可をいただいたものだけを掲載します。</p>
     </div>
   </div>
@@ -1413,16 +1432,17 @@ h1, h2, h3 { font-family: var(--f-mincho); }
           <tr><th scope="row">屋号</th><td>蜂の巣駆除産業（8産業）</td></tr>
           <tr><th scope="row">代表</th><td>松木 裕和</td></tr>
           <tr><th scope="row">創業</th><td>2020年</td></tr>
-          <tr><th scope="row">所在地（飯能本部）</th><td><span class="tbd">[住所]</span></td></tr>
+          <tr><th scope="row">所在地（飯能本部）</th><td>〒357-0045 埼玉県飯能市笠縫417-20</td></tr>
           <tr><th scope="row">電話</th><td><a href="tel:07026706907" class="num">070-2670-6907</a></td></tr>
-          <tr><th scope="row">受付時間</th><td><span class="tbd">[受付時間]</span></td></tr>
+          <tr><th scope="row">受付時間</th><td>朝8時〜夜10時（LINEは24時間受付）</td></tr>
           <tr><th scope="row">対応エリア</th><td>埼玉県・東京都西多摩エリア</td></tr>
-          <tr><th scope="row">拠点</th><td>飯能本部／入間支部／所沢支部／青梅支部／坂戸熊谷広域支部</td></tr>
+          <tr><th scope="row">拠点</th><td>飯能本部／入間支部／原市場・青梅支部／所沢支部／坂戸・熊谷広域支部／西東京支部</td></tr>
           <tr><th scope="row">事業内容</th><td>害獣・害虫駆除（ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣）、フン清掃・消毒、片付け・整理、住まいのメンテナンス、法人・物件の定期管理</td></tr>
           <tr><th scope="row">支払い方法</th><td><span class="tbd">[支払い方法]</span></td></tr>
           <tr><th scope="row">資格・登録</th><td><span class="tbd">[資格・登録]</span></td></tr>
           <tr><th scope="row">LINE</th><td><a href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">公式LINEで相談する</a></td></tr>
-          <tr><th scope="row">SNS</th><td><a href="https://www.instagram.com/8sangyou/" target="_blank" rel="noopener">Instagram</a>／<a href="https://www.tiktok.com/@8sangyou" target="_blank" rel="noopener">TikTok</a></td></tr>
+          <tr><th scope="row">蜂の巣駆除の専門ページ</th><td><a href="https://8sangyo.com/" target="_blank" rel="noopener">8sangyo.com</a></td></tr>
+          <tr><th scope="row">SNS</th><td><a href="https://www.instagram.com/8sangyou/" target="_blank" rel="noopener">Instagram</a>／<a href="https://www.tiktok.com/@8sangyou" target="_blank" rel="noopener">TikTok</a>／<a href="https://www.youtube.com/@8sangyo" target="_blank" rel="noopener">YouTube</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -1439,7 +1459,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       <a class="btn btn--shu" href="tel:07026706907">電話で相談する<span class="btn__dot" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       <a class="btn btn--line" href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">LINEで写真を送る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-line"/></svg></span></a>
     </div>
-    <p class="final__tel" data-reveal>お電話はこちら<a href="tel:07026706907" class="num">070-2670-6907</a>受付時間 <span class="tbd">[受付時間]</span></p>
+    <p class="final__tel" data-reveal>お電話はこちら<a href="tel:07026706907" class="num">070-2670-6907</a>受付時間 朝8時〜夜10時（LINEは24時間受付）</p>
   </div>
 </section>
 
@@ -1464,7 +1484,7 @@ h1, h2, h3 { font-family: var(--f-mincho); }
       </div>
     </div>
     <div class="footer__meta">
-      <p>最終更新日：<time datetime="2026-12-03">2026年12月3日</time></p>
+      <p>最終更新日：<time datetime="2026-12-04">2026年12月4日</time></p>
       <p>&copy; 蜂の巣駆除産業（8産業）</p>
     </div>
   </div>
