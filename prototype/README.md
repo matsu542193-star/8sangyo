@@ -1,7 +1,7 @@
 # 8産業 害虫・害獣駆除サイト リニューアル — プロトタイプ
 
-- 本体：`prototype/index.html`（墨×朱のエディトリアル版。HTML・CSS・JSの1ファイル）
-- 別案：`prototype/index-warm.html`（あたたかい「家」版。`python3 prototype/tools/build_warm.py` で index.html から自動生成。文章は共通）
+- 本体：`prototype/index.html`（墨×朱のエディトリアル版。HTML・CSS・JSの1ファイル）→ **12/4 ヒロの判断でこちらに決定**
+- 別案（不採用・参考に残す）：`prototype/index-warm.html`（あたたかい「家」版。`python3 prototype/tools/build_warm.py` で index.html から自動生成。文章は共通）
 - スクリーンショット：`prototype/screenshots/`（PC 1440px／スマホ iPhone 13）
 - FAQの構造化データ更新：`python3 prototype/tools/sync_faq_jsonld.py`（画面のFAQからJSON-LDを作り直す）
 
@@ -138,3 +138,4 @@ WordPressでは「地域ページ」用のカスタム投稿タイプ＋2つの�
 - スマホの速さ（Lighthouse・ローカル）：墨×朱版 91、家版 87〜91（計測ごとの揺れ。ほかは全部100）。写真は画質を少し落として軽くした（スマホ用 約96KB）。
 - 「直接契約」という言葉をやめて、「仲介サイト・代理店を通さないから、手数料の上乗せなし」の言い方に統一（ヒーロー、0円の枠、比較表の見出し、FAQ、meta description、構造化データ）。
   - 「安い」は数字を出さず「手数料の上乗せがない分、費用をおさえられる」と理由つきで書いている（比べる相手・金額を示さないので、有利誤認になりにくい書き方）。
+- 写真の2人：右が代表・松木、左が入間支部の杉山（画像の説明文 alt に記載）。

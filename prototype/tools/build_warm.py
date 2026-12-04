@@ -33,7 +33,7 @@ NEW_HERO = '''  <div class="wrap hero__body">
     </div>
     <div class="hero__visual">
       <div class="house">
-        <img class="hero__media" src="images/hero-1500.webp" srcset="images/hero-800.webp 800w, images/hero-1500.webp 1500w" sizes="(min-width: 1024px) 46vw, 100vw" alt="駆除したスズメバチの大きな巣と蜂酒の瓶。その後ろで、8産業の2人が畑の前にしゃがんで笑っている" width="1500" height="1125" fetchpriority="high" decoding="async">
+        <img class="hero__media" src="images/hero-1500.webp" srcset="images/hero-800.webp 800w, images/hero-1500.webp 1500w" sizes="(min-width: 1024px) 46vw, 100vw" alt="駆除したスズメバチの大きな巣と蜂酒の瓶。その後ろで、8産業の代表・松木（右）と入間支部の杉山（左）が畑の前にしゃがんで笑っている" width="1500" height="1125" fetchpriority="high" decoding="async">
       </div>
       <div class="hero__box">
         <dl><dt>中間マージン</dt><dd class="num">0<span>円</span></dd></dl>
