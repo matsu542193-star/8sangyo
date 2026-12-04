@@ -117,13 +117,11 @@ WordPressでは「地域ページ」用のカスタム投稿タイプ＋2つの�
 
 構造化データは、トップの `LocalBusiness`（`@id`）を参照する `Service`＋`BreadcrumbList`（ホーム › {市} › {害獣}）＋`FAQPage`。
 
-## 7. WordPress化のときの手順（OKが出てから）
+## 7. WordPress化（12/4 方針決定）
 
-1. **バックアップ**：入っている All-in-One WP Migration で「エクスポート → ファイル」を取り、PCに保存。あわせてサーバー（peewee）の管理画面からファイルとデータベースのバックアップも取る（2重）。
-2. ステージング（テスト用の複製）を作って、そこで作業。
-3. Non Profit FSE の**子テーマ**を作り、トップページ用テンプレートとしてこのプロトタイプを組み込む（フォント・Motionは子テーマ内に置いて自前配信）。
-4. サイト名を「蜂の巣駆除産業（8産業）」に、サイトURLを `https://` に変更。Hello world! の投稿を削除。
-5. 確認後に本番へ反映 → Search Console でURL検査・サイトマップ送信。
+- 載せる先：**8sangyo.com（ロリポップ・AFFINGER・ヒロ所有）の `/gaichu/`**。蜂の巣のトップ・地域ページ・記事（約1,100本）はそのまま。peewee のサイトは新URLへ転送して閉じる。
+- 作り方：AFFINGER子テーマに、固定ページ用テンプレート `tpl-gaichu-top.php` と `gaichu/` フォルダを**足すだけ**（既存ファイルは上書きしない）。
+- 手順書：`wp/README.md`。ファイル一式：`wp/8sangyo-gaichu-addon.zip`（`python3 prototype/tools/build_wp.py` で作る）。
 
 ## 8. 別案：あたたかい「家」版（index-warm.html）
 
