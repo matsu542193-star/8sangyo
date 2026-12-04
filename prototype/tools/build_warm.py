@@ -31,7 +31,7 @@ NEW_HERO = '''  <div class="wrap hero__body">
         <a class="btn btn--line" href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">LINEで写真を送る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-line"/></svg></span></a>
       </div>
     </div>
-    <div class="hero__visual" data-hero>
+    <div class="hero__visual">
       <div class="house">
         <img class="hero__media" src="images/hero-1500.webp" srcset="images/hero-800.webp 800w, images/hero-1500.webp 1500w" sizes="(min-width: 1024px) 46vw, 100vw" alt="駆除したスズメバチの大きな巣と蜂酒の瓶。その後ろで、8産業の2人が畑の前にしゃがんで笑っている" width="1500" height="1125" fetchpriority="high" decoding="async">
       </div>
