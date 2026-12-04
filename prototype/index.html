@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>埼玉・飯能の害獣駆除｜ネズミ・アライグマ・ハクビシン・蜂の巣｜蜂の巣駆除産業（8産業）</title>
-<meta name="description" content="埼玉県飯能市を拠点に、ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の害獣駆除を行う蜂の巣駆除産業（8産業）。仲介サイトを通さない直接契約で中間マージン0円。施工実績1,000件以上。入間・狭山・日高・所沢・青梅・坂戸・熊谷など埼玉県・東京都西多摩エリアに対応。電話・LINEで相談できます。">
+<meta name="description" content="埼玉県飯能市を拠点に、ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の害獣駆除を行う蜂の巣駆除産業（8産業）。仲介サイト・代理店を通さず8産業が直接うかがうので、中間マージン0円。施工実績1,000件以上。入間・狭山・日高・所沢・青梅・坂戸・熊谷など埼玉県・東京都西多摩エリアに対応。電話・LINEで相談できます。">
 <link rel="canonical" href="https://gaichu8san.peewee.jp/wordpress/">
 <meta name="theme-color" content="#0c0c0c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="蜂の巣駆除産業（8産業）">
 <meta property="og:title" content="埼玉・飯能の害獣駆除は、地元の専門店へ｜蜂の巣駆除産業（8産業）">
-<meta property="og:description" content="ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の駆除。仲介を通さない直接契約で中間マージン0円。電話・LINEで相談できます。">
+<meta property="og:description" content="ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の駆除。仲介サイト・代理店を通さないから、中間マージン0円。電話・LINEで相談できます。">
 <meta property="og:url" content="https://gaichu8san.peewee.jp/wordpress/">
 <!-- [OGP画像] 1200×630 のWebPまたはJPGが届いたら og:image を追加 -->
 <meta name="twitter:card" content="summary_large_image">
@@ -267,6 +267,18 @@ table { border-collapse: collapse; width: 100%; }
   overflow: hidden;
 }
 .hero__media { position: absolute; inset: 0; z-index: -2; transform-origin: 60% 40%; }
+img.hero__media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+/* 写真ありのヒーロー：スマホは「写真 → 文章」の縦積み、PCは右に写真・左は墨で文章を読みやすく */
+@media (max-width: 1023px) {
+  .hero { min-height: 0; }
+  img.hero__media { position: relative; z-index: 0; height: auto; aspect-ratio: 4 / 3.2; object-position: 50% 70%; }
+  .hero::before { background: linear-gradient(180deg, rgba(12,12,12,.62) 0, rgba(12,12,12,.3) 80px, rgba(12,12,12,0) 130px); height: 140px; }
+  .hero .hero__body { padding-top: 28px; }
+}
+@media (min-width: 1024px) {
+  img.hero__media { left: 34%; width: 66%; object-position: 50% 50%; }
+  .hero__ghost { display: none; }
+}
 .hero__media.ph { --ph-bg: radial-gradient(120% 90% at 75% 20%, #2b2a27 0%, #141413 60%, #0c0c0c 100%); --ph-mark: rgba(255,255,255,.3); align-items: flex-start; justify-content: flex-end; }
 .hero__media.ph::after { display: none; }
 .hero__media .ph__label { margin: 92px var(--gutter) 0 var(--gutter); font-size: 12px; color: rgba(255,255,255,.6); text-align: right; }
@@ -297,6 +309,13 @@ table { border-collapse: collapse; width: 100%; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(12,12,12,.35) 0%, rgba(12,12,12,0) 28%, rgba(12,12,12,.25) 55%, rgba(12,12,12,.88) 100%);
+}
+@media (min-width: 1024px) {
+  .hero::before {
+    background:
+      linear-gradient(90deg, #0c0c0c 34%, rgba(12,12,12,.72) 44%, rgba(12,12,12,.2) 60%, rgba(12,12,12,0) 72%),
+      linear-gradient(180deg, rgba(12,12,12,.4) 0%, rgba(12,12,12,0) 22%, rgba(12,12,12,0) 62%, rgba(12,12,12,.85) 100%);
+  }
 }
 .hero__body, .hero__band { position: relative; z-index: 1; }
 /* 上端を固定（フォント読み込みでの位置ずれ防止）しつつ、画面下寄りに置く */
@@ -598,7 +617,7 @@ table { border-collapse: collapse; width: 100%; }
       "@id": "https://gaichu8san.peewee.jp/wordpress/#business",
       "name": "蜂の巣駆除産業（8産業）",
       "alternateName": ["8産業", "蜂の巣駆除産業"],
-      "description": "埼玉県飯能市を拠点に、ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の駆除を行う専門業者。仲介サイトを通さない直接契約。",
+      "description": "埼玉県飯能市を拠点に、ネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の巣の駆除を行う専門業者。仲介サイト・代理店を通さず、相談から作業まで直接お受けします。",
       "url": "https://gaichu8san.peewee.jp/wordpress/",
       "telephone": "+81-70-2670-6907",
       "foundingDate": "2020",
@@ -734,7 +753,7 @@ table { border-collapse: collapse; width: 100%; }
       "name": "仲介サイトから頼むのと、何が違いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "8産業は直接契約なので、仲介の手数料（中間マージン）がかかりません。相談の電話・LINEも、作業も8産業が直接お受けします。"
+        "text": "8産業は仲介サイトや代理店を通さないので、仲介の手数料（中間マージン）が料金に上乗せされません。その分、費用をおさえられます。相談の電話・LINEも、作業も8産業が直接お受けします。"
       }
     },
     {
@@ -828,12 +847,7 @@ table { border-collapse: collapse; width: 100%; }
 
 <!-- ======================= HERO ======================= -->
 <section class="hero" aria-labelledby="hero-title">
-  <!-- 写真が届いたら、この div を
-       <picture><source type="image/webp" srcset="hero-1280.webp 1280w, hero-2400.webp 2400w"><img class="hero__media" src="hero-2400.jpg" alt="（写真の内容）" width="2400" height="1600" fetchpriority="high" decoding="async" style="object-fit:cover;width:100%;height:100%"></picture>
-       に差し替え（ヒーローだけは遅延読み込みしない） -->
-  <div class="hero__media ph" role="img" aria-label="写真の配置場所：作業中の代表の写真">
-    <span class="ph__label"><b>PHOTO — ヒーロー（全面）</b>屋根裏・軒下で作業する代表の横長写真／2400×1600以上</span>
-  </div>
+  <img class="hero__media" src="images/hero-1500.webp" srcset="images/hero-800.webp 800w, images/hero-1500.webp 1500w" sizes="100vw" alt="駆除したスズメバチの大きな巣と蜂酒の瓶。その後ろで、8産業の2人が畑の前にしゃがんで笑っている" width="1500" height="1125" fetchpriority="high" decoding="async">
 
   <span class="hero__ghost" aria-hidden="true"></span>
   <p class="hero__tate" aria-hidden="true">埼玉県・東京都西多摩　害獣駆除の専門店</p>
@@ -846,7 +860,7 @@ table { border-collapse: collapse; width: 100%; }
         <span class="line">害獣駆除は、</span>
         <span class="line"><span class="mincho">地元の専門店</span>へ。</span>
       </h1>
-      <p class="hero__lead" data-hero-soft>8産業は、飯能市を拠点にネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の駆除を行う専門業者です。仲介サイトを通さない直接契約なので、中間マージンがかかりません。</p>
+      <p class="hero__lead" data-hero-soft>8産業は、飯能市を拠点にネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の駆除を行う専門業者です。仲介サイトや代理店を通さず、8産業が直接うかがうので、仲介の手数料がかからない分、費用をおさえられます。</p>
       <div class="btn-row" data-hero>
         <a class="btn btn--shu" href="tel:07026706907">電話で相談する<span class="btn__dot" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
         <a class="btn btn--line" href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">LINEで写真を送る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-line"/></svg></span></a>
@@ -854,7 +868,7 @@ table { border-collapse: collapse; width: 100%; }
     </div>
     <div class="hero__box" data-hero>
       <dl><dt>中間マージン</dt><dd class="num">0<span>円</span></dd></dl>
-      <p>仲介サイト・代理店を通さない、8産業との直接契約です。</p>
+      <p>仲介サイト・代理店を通さないから、手数料の上乗せなし。その分、お手頃に。</p>
     </div>
   </div>
 
@@ -906,7 +920,7 @@ table { border-collapse: collapse; width: 100%; }
     <div class="table-scroll" tabindex="0" role="region" aria-label="仲介サイト経由と8産業の比較表" data-reveal>
       <table class="tbl compare">
         <thead>
-          <tr><th scope="col">比べるところ</th><th scope="col">仲介サイト・代理店経由</th><th scope="col" class="is-us">8産業（直接契約）</th></tr>
+          <tr><th scope="col">比べるところ</th><th scope="col">仲介サイト・代理店からたのむ</th><th scope="col" class="is-us">8産業に直接たのむ</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">中間マージン</th><td>仲介手数料が料金に含まれることがある</td><td class="is-us"><strong>0円</strong></td></tr>
@@ -1163,7 +1177,7 @@ table { border-collapse: collapse; width: 100%; }
         <div class="faq-list">
           <details class="faq-item"><summary>料金はいつ決まりますか？</summary><div class="faq-a"><p>現地で被害の範囲や侵入口の数を確かめてから、お見積りをお出しします。ご納得いただいてから作業に入ります。</p></div></details>
           <details class="faq-item"><summary>現地調査に費用はかかりますか？</summary><div class="faq-a"><p>現地調査は、時間を要する場合は一部有料となります。費用がかかる場合は、事前にお伝えします。</p></div></details>
-          <details class="faq-item"><summary>仲介サイトから頼むのと、何が違いますか？</summary><div class="faq-a"><p>8産業は直接契約なので、仲介の手数料（中間マージン）がかかりません。相談の電話・LINEも、作業も8産業が直接お受けします。</p></div></details>
+          <details class="faq-item"><summary>仲介サイトから頼むのと、何が違いますか？</summary><div class="faq-a"><p>8産業は仲介サイトや代理店を通さないので、仲介の手数料（中間マージン）が料金に上乗せされません。その分、費用をおさえられます。相談の電話・LINEも、作業も8産業が直接お受けします。</p></div></details>
           <details class="faq-item"><summary>支払い方法は何がありますか？</summary><div class="faq-a"><p><span class="tbd">[支払い方法]</span></p></div></details>
         </div>
       </div>
@@ -1389,7 +1403,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
   /* 1画面目：効果は2つ（背景のズームアウト／文字の順番表示） */
   var media = document.querySelector('.hero__media');
-  if (media) animate(media, { scale: [1.12, 1] }, { duration: 2.6, ease: ease });
+  if (media && innerWidth >= 1024) animate(media, { scale: [1.08, 1] }, { duration: 2.6, ease: ease });
   /* 順番：小見出し → 見出し → 説明 → ボタン → 0円の枠 → 下の帯 */
   var heroSeq = Array.from(document.querySelectorAll('.hero [data-hero], .hero [data-hero-soft]'));
   heroSeq.forEach(function (el, i) {

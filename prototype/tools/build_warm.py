@@ -16,7 +16,7 @@ NEW_FONT = ("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;7
             "family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap")
 
 # ヒーロー：全面写真 → 左に文章、右に「家の形」の写真枠
-OLD_HERO_START = '  <div class="hero__media ph"'
+OLD_HERO_START = '  <img class="hero__media"'
 NEW_HERO = '''  <div class="wrap hero__body">
     <div class="hero__text">
       <p class="hero__eyebrow" data-hero>PEST CONTROL ／ 埼玉県・東京都西多摩</p>
@@ -25,7 +25,7 @@ NEW_HERO = '''  <div class="wrap hero__body">
         <span class="line">害獣駆除は、</span>
         <span class="line"><span class="mincho">地元の専門店</span>へ。</span>
       </h1>
-      <p class="hero__lead" data-hero-soft>8産業は、飯能市を拠点にネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の駆除を行う専門業者です。仲介サイトを通さない直接契約なので、中間マージンがかかりません。</p>
+      <p class="hero__lead" data-hero-soft>8産業は、飯能市を拠点にネズミ・アライグマ・ハクビシン・コウモリ・鳩・蜂の駆除を行う専門業者です。仲介サイトや代理店を通さず、8産業が直接うかがうので、仲介の手数料がかからない分、費用をおさえられます。</p>
       <div class="btn-row" data-hero>
         <a class="btn btn--shu" href="tel:07026706907">電話で相談する<span class="btn__dot" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
         <a class="btn btn--line" href="https://lin.ee/UTsaYtx" target="_blank" rel="noopener">LINEで写真を送る<span class="btn__dot" aria-hidden="true"><svg><use href="#i-line"/></svg></span></a>
@@ -33,14 +33,11 @@ NEW_HERO = '''  <div class="wrap hero__body">
     </div>
     <div class="hero__visual" data-hero>
       <div class="house">
-        <!-- 写真が届いたら <img class="hero__media" ...>（WebP・fetchpriority="high"）に差し替え -->
-        <div class="hero__media ph" role="img" aria-label="写真の配置場所：代表がお客様の家の前に立つ写真">
-          <span class="ph__label"><b>PHOTO — ヒーロー</b>お客様の家の前で、作業着の代表が笑顔で立つ写真／縦横 1:1 以上</span>
-        </div>
+        <img class="hero__media" src="images/hero-1500.webp" srcset="images/hero-800.webp 800w, images/hero-1500.webp 1500w" sizes="(min-width: 1024px) 46vw, 100vw" alt="駆除したスズメバチの大きな巣と蜂酒の瓶。その後ろで、8産業の2人が畑の前にしゃがんで笑っている" width="1500" height="1125" fetchpriority="high" decoding="async">
       </div>
       <div class="hero__box">
         <dl><dt>中間マージン</dt><dd class="num">0<span>円</span></dd></dl>
-        <p>仲介サイト・代理店を通さない、8産業との直接契約です。</p>
+        <p>仲介サイト・代理店を通さないから、手数料の上乗せなし。その分、お手頃に。</p>
       </div>
     </div>
   </div>
@@ -102,23 +99,26 @@ h1, h2, h3 { font-family: var(--f-mincho); }
 .hero h1 .mincho { font-weight: 900; color: var(--accent-text); }
 .hero__lead { color: var(--ink-sub); text-shadow: none; }
 .hero__visual { position: relative; }
+.hero__visual img.hero__media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.hero::before { display: none; }
 .house {
   position: relative; overflow: hidden;
   aspect-ratio: 1 / 1.02;
   clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
 }
-.house .hero__media { position: absolute; inset: 0; z-index: auto; }
+.house .hero__media { position: absolute; inset: 0; z-index: auto; object-position: 50% 50%; }
 .hero__media.ph { --ph-bg: #E9DFCF; --ph-mark: #B3A593; align-items: center; justify-content: center; }
 .hero__media.ph::after { display: block; inset: 32% 22px 22px 22px; }
 .hero__media .ph__label { margin: 22% 32px 0; text-align: center; color: var(--ink-sub); font-size: 13px; }
 .hero__media .ph__label b { color: var(--ink); }
 .hero__box {
-  position: relative; margin-top: -48px; margin-left: 16px;
+  position: relative; margin-top: 16px;
   background: #fff; color: var(--ink); border: 1px solid var(--rule);
   border-radius: 16px; box-shadow: 0 10px 30px rgba(58, 46, 38, .12);
   backdrop-filter: none; width: fit-content; max-width: 280px;
 }
-@media (min-width: 1024px) { .hero__box { position: absolute; left: -40px; bottom: 28px; margin: 0; } }
+/* 付箋は屋根の斜めの余白に（写真の蜂の巣・人を隠さない） */
+@media (min-width: 1024px) { .hero__box { position: absolute; left: -48px; top: 0; margin: 0; max-width: 232px; padding: 18px 20px; } }
 .hero__box dt { color: var(--ink-sub); }
 .hero__box dd { color: var(--accent-text); }
 .hero__box p { color: var(--ink-sub); }
@@ -168,8 +168,8 @@ def main() -> None:
 
     # ヒーローを組み替え（全面写真〜下の帯の手前まで）
     start = s.index(OLD_HERO_START)
-    start = s.rfind("  <!-- 写真が届いたら", 0, start)
     end = s.index('  <div class="hero__band" data-hero>')
+    # ヒーロー以外（index.html 側）の写真の位置指定は家版では使わない
     s = s[:start] + NEW_HERO + "\n" + s[end:]
 
     s = replace_once(s, "</style>", WARM_CSS + "</style>")
