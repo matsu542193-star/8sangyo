@@ -1,13 +1,10 @@
 <?php
-/*
-Template Name: 害獣駆除トップ（8産業）
-Description: 害獣駆除のトップページ（蜂の巣駆除産業／8産業）。デザイン・文章はこのファイルに入っています。
-*/
+/* 害獣駆除トップ（8産業）：8sangyo-gaichu.php から読み込まれる。直接開いても何も出さない。 */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $gaichu_url    = get_permalink();
-$gaichu_assets = get_stylesheet_directory_uri() . '/gaichu';
+$gaichu_assets = plugin_dir_url( __FILE__ ) . 'gaichu';
 $gaichu_home   = home_url( '/' );
 
 /* wp_head・wp_body_open・wp_footer は呼ぶが、出力からは「アクセス解析のタグ（GTM・GA）」だけを残す。
@@ -48,7 +45,7 @@ $gaichu_body_analytics = gaichu_keep_analytics( ob_get_clean(), 'noscript' );
 <!-- [OGP画像] 1200×630 のWebPまたはJPGが届いたら og:image を追加 -->
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- 日本語フォントは子テーマから自前配信（ページで使う文字だけに絞った軽量版） -->
+<!-- 日本語フォントはプラグインから自前配信（ページで使う文字だけに絞った軽量版） -->
 <link rel="preload" as="font" type="font/woff2" href="<?php echo esc_url( $gaichu_assets ); ?>/fonts/zkg-400.woff2?ver=20261204" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C33A1F'/%3E%3Ctext x='16' y='24' font-size='24' font-family='serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E8%3C/text%3E%3C/svg%3E">
 

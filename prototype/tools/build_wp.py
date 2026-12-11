@@ -1,11 +1,16 @@
-"""prototype/index.html から、8sangyo.com（AFFINGER子テーマ）に足すファイル一式を作る。
+"""prototype/index.html から、8sangyo.com に入れる WordPress プラグイン「8産業 害獣駆除トップ」を作る。
 
-作るもの（wp/affinger-child/ 以下。子テーマのフォルダにそのまま足す。既存ファイルは上書きしない）:
-  tpl-gaichu-top.php      … 固定ページ用テンプレート「害獣駆除トップ（8産業）」
+管理画面の「プラグイン → 新規追加 → プラグインのアップロード」で入れられる zip にする（FTP不要・テーマは変更しない）。
+有効化すると、固定ページのテンプレート一覧に「害獣駆除トップ（8産業）」が増える。
+
+作るもの（wp/8sangyo-gaichu/ 以下）:
+  8sangyo-gaichu.php      … プラグイン本体（テンプレートの登録だけ）
+  template.php            … ページの中身（デザイン・文章・構造化データ）
   gaichu/motion-lite.js   … 動き用ライブラリ（animate・inView・stagger だけの軽量版）
   gaichu/fonts/*.woff2    … ページで使う文字だけに絞った日本語フォント（自前配信）
   gaichu/images/*.webp    … 写真
-そして wp/8sangyo-gaichu-addon.zip にまとめる。
+  gaichu/licenses/        … フォント（OFL）・Motion（MIT）のライセンス
+そして wp/8sangyo-gaichu.zip にまとめる。
 
 使い方: python3 prototype/tools/build_wp.py --motion <motion-lite.js> --fonts <TTFフォルダ>
   motion-lite.js : esbuild で `export { animate, inView, stagger } from 'motion'` を IIFE（global名 Motion）にしたもの
@@ -22,8 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
 SRC = ROOT / "index.html"
-OUT = REPO / "wp" / "affinger-child"
-ZIP = REPO / "wp" / "8sangyo-gaichu-addon.zip"
+OUT = REPO / "wp" / "8sangyo-gaichu"
+ZIP = REPO / "wp" / "8sangyo-gaichu.zip"
 OLD = "https://gaichu8san.peewee.jp/wordpress/"
 VER = "20261204"
 
@@ -36,16 +41,43 @@ FONTS = [  # (TTFファイル名, font-family, weight, 出力名)
     ("ShipporiMinchoB1-ExtraBold.ttf", "Shippori Mincho B1", 800, "smb-800"),
 ]
 
+PLUGIN_PHP = r'''<?php
+/**
+ * Plugin Name: 8産業 害獣駆除トップ
+ * Description: 固定ページのテンプレートに「害獣駆除トップ（8産業）」を追加します。ページの中身（デザイン・文章・構造化データ）は template.php に入っています。止めるときは、このプラグインを停止するだけで元に戻ります。
+ * Version: 1.0.0
+ * Requires at least: 5.8
+ * Requires PHP: 7.4
+ * Author: 蜂の巣駆除産業（8産業）
+ * License: GPL-2.0-or-later
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+const GAICHU8_TEMPLATE = 'gaichu8-top';
+
+/* 固定ページの「テンプレート」選択肢に追加 */
+add_filter( 'theme_page_templates', function ( $templates ) {
+	$templates[ GAICHU8_TEMPLATE ] = '害獣駆除トップ（8産業）';
+	return $templates;
+} );
+
+/* そのテンプレートを選んだページだけ、このプラグインの template.php で表示する */
+add_filter( 'template_include', function ( $template ) {
+	if ( is_page() && GAICHU8_TEMPLATE === get_page_template_slug( get_queried_object_id() ) ) {
+		return __DIR__ . '/template.php';
+	}
+	return $template;
+} );
+'''
+
 PHP_HEAD = r'''<?php
-/*
-Template Name: 害獣駆除トップ（8産業）
-Description: 害獣駆除のトップページ（蜂の巣駆除産業／8産業）。デザイン・文章はこのファイルに入っています。
-*/
+/* 害獣駆除トップ（8産業）：8sangyo-gaichu.php から読み込まれる。直接開いても何も出さない。 */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $gaichu_url    = get_permalink();
-$gaichu_assets = get_stylesheet_directory_uri() . '/gaichu';
+$gaichu_assets = plugin_dir_url( __FILE__ ) . 'gaichu';
 $gaichu_home   = home_url( '/' );
 
 /* wp_head・wp_body_open・wp_footer は呼ぶが、出力からは「アクセス解析のタグ（GTM・GA）」だけを残す。
@@ -163,7 +195,7 @@ def main() -> None:
     s = re.sub(r'<link rel="preload" as="style" href="https://fonts\.googleapis\.com[^\n]*\n', "", s)
     s = re.sub(r'<noscript><link rel="stylesheet" href="https://fonts\.googleapis\.com[^\n]*\n', "", s)
     s = s.replace("<!-- 日本語フォントは描画を止めないよう非同期で読み込む（届くまでは端末のフォントで表示） -->",
-                  "<!-- 日本語フォントは子テーマから自前配信（ページで使う文字だけに絞った軽量版） -->\n"
+                  "<!-- 日本語フォントはプラグインから自前配信（ページで使う文字だけに絞った軽量版） -->\n"
                   f'<link rel="preload" as="font" type="font/woff2" href="{A}/fonts/zkg-400.woff2?ver={VER}" crossorigin>')
     s = replace_once(s, "<style>", "<style>\n" + faces + "\n")
 
@@ -189,7 +221,8 @@ def main() -> None:
     s = replace_once(s, "</body>", FOOTER_PHP + "</body>")
 
     s = PHP_HEAD + s
-    (OUT / "tpl-gaichu-top.php").write_text(s, encoding="utf-8")
+    (OUT / "template.php").write_text(s, encoding="utf-8")
+    (OUT / "8sangyo-gaichu.php").write_text(PLUGIN_PHP, encoding="utf-8")
     if "gaichu8san.peewee.jp" in s or "cdn.jsdelivr" in s or "fonts.googleapis" in s:
         raise SystemExit("外部URLが残っている")
 

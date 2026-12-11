@@ -120,8 +120,8 @@ WordPressでは「地域ページ」用のカスタム投稿タイプ＋2つの�
 ## 7. WordPress化（12/4 方針決定）
 
 - 載せる先：**8sangyo.com（ロリポップ・AFFINGER・ヒロ所有）の `/gaichu/`**。蜂の巣のトップ・地域ページ・記事（約1,100本）はそのまま。peewee のサイトは新URLへ転送して閉じる。
-- 作り方：AFFINGER子テーマに、固定ページ用テンプレート `tpl-gaichu-top.php` と `gaichu/` フォルダを**足すだけ**（既存ファイルは上書きしない）。
-- 手順書：`wp/README.md`。ファイル一式：`wp/8sangyo-gaichu-addon.zip`（`python3 prototype/tools/build_wp.py` で作る）。
+- 作り方（12/11 変更）：**WordPressプラグイン**「8産業 害獣駆除トップ」にした。管理画面からzipをアップロードするだけ（FTP不要・テーマのファイルは触らない）。有効化すると固定ページのテンプレートに「害獣駆除トップ（8産業）」が増える。停止すれば元どおり。
+- 手順書：`wp/README.md`。プラグイン：`wp/8sangyo-gaichu.zip`（`python3 prototype/tools/build_wp.py` で作る）。
 
 ## 8. 別案：あたたかい「家」版（index-warm.html）
 
